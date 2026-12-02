@@ -1,0 +1,46 @@
+{
+  "eye_left": {
+    "original_size": [
+      456,
+      367
+    ],
+    "generated_size": [
+      1398,
+      1125
+    ],
+    "selected": "affine"
+  },
+  "eye_right": {
+    "original_size": [
+      470,
+      391
+    ],
+    "generated_size": [
+      1375,
+      1144
+    ],
+    "selected": "affine"
+  },
+  "eye_bottom": {
+    "original_size": [
+      390,
+      277
+    ],
+    "generated_size": [
+      1488,
+      1057
+    ],
+    "selected": "affine"
+  },
+  "hero_face": {
+    "original_size": [
+      689,
+      800
+    ],
+    "generated_size": [
+      1163,
+      1352
+    ],
+    "selected": "local_affine"
+  }
+}
