@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>見ないで、こっち見て。</title>
+  <meta name="viewport" content="width=1920">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="enhance.css"><link rel="stylesheet" href="teaser.css"><link rel="stylesheet" href="interactive.css"><link rel="stylesheet" href="layout911.css">
+<link rel="stylesheet" href="cursor.css">
+<link rel="stylesheet" href="edge-polish.css">
+<link rel="stylesheet" href="refinement.css">
+  <link rel="stylesheet" href="ui-hide.css">
+</head>
+<body>
+  <div id="stage" class="stage-0" data-stage="0">
+    <div id="art" class="art">
+      <img class="layer base" src="assets/base.png" alt="" width="1920" height="1080">
+      <img class="layer part" data-part="debris_left" src="assets/parts/debris_left.png" alt="" style="left:0.0px;top:0.0px;width:688.12px;height:1080.0px">
+      <img class="layer part" data-part="debris_right" src="assets/parts/debris_right.png" alt="" style="left:1299.38px;top:0.0px;width:620.62px;height:1080.0px">
+      <img class="layer part" data-part="hero_hair" src="assets/parts/hero_hair.png" alt="" style="left:558.75px;top:46.88px;width:814.69px;height:717.19px">
+      <img class="layer part" data-part="hero_face" src="assets/parts/hero_face.png" alt="" style="left:690.0px;top:191.25px;width:645.94px;height:750.0px">
+      <img class="layer part" data-part="eye_left" src="assets/parts/eye_left.png" alt="" style="left:190.31px;top:643.12px;width:427.5px;height:344.06px">
+      <img class="layer part" data-part="eye_right" src="assets/parts/eye_right.png" alt="" style="left:1240.31px;top:88.12px;width:440.62px;height:366.56px">
+      <img class="layer part" data-part="eye_bottom" src="assets/parts/eye_bottom.png" alt="" style="left:615.0px;top:797.81px;width:365.62px;height:259.69px">
+      <img class="layer part" data-part="slash_cyan" src="assets/parts/slash_cyan.png" alt="" style="left:818.44px;top:272.81px;width:498.75px;height:336.56px">
+      <img class="layer part" data-part="ribbon_yellow" src="assets/parts/ribbon_yellow.png" alt="" style="left:591.56px;top:633.75px;width:631.88px;height:280.31px">
+      <img class="layer part" data-part="star_purple" src="assets/parts/star_purple.png" alt="" style="left:765.0px;top:22.5px;width:317.81px;height:328.12px">
+      <img class="layer part" data-part="shard_red" src="assets/parts/shard_red.png" alt="" style="left:1162.5px;top:328.12px;width:351.56px;height:454.69px">
+    </div>
+    <div id="art-r" class="art clone clone-r" aria-hidden="true"></div>
+    <div id="art-c" class="art clone clone-c" aria-hidden="true"></div>
+    <div id="scanlines" aria-hidden="true"></div>
+    <div id="glitch-bars" aria-hidden="true"></div>
+    <div id="pink-veil" aria-hidden="true"></div>
+    <div id="burst-rays" aria-hidden="true"></div>
+    <div id="final-fx" aria-hidden="true"><i class="final-orbit"></i><i class="final-orbit two"></i><i class="final-orbit three"></i></div>
+    <div id="eye-ripple" aria-hidden="true"></div>
+    <div id="controls"><button id="sound" type="button" aria-pressed="false">音声 OFF</button><button id="motion" type="button" aria-pressed="false">一時停止</button><button id="strength" type="button" aria-pressed="false">効果を抑える</button><button id="replay" type="button">もう一度 ↻</button></div>
+    <aside id="info"><div class="info-left"><p class="kicker">桃音シルシ / NEW SINGLE</p><h1><span>見ないで、</span><span>こっち見て。</span></h1></div><div class="info-right"><p class="singer-kr">桃音シルシ</p><p class="singer-en">MOMONE SHIRUSHI</p><p class="date">2027.01.01 <span>00:00</span></p><p class="place">NEW SINGLE / DIGITAL RELEASE</p><p class="slogan">目を閉じても、消えない。</p><p class="desc">見られたくない。忘れられたくない。<br>矛盾の奥で、まだ光っている。</p><p class="how">FICTIONAL MUSIC PROJECT / WEB POSTER</p></div></aside>
+    <svg id="darkness" viewBox="0 0 1920 911" aria-hidden="true"><defs><mask id="awake-mask"><rect width="1920" height="911" fill="white"/><g id="eye-holes" fill="black"></g></mask></defs><rect width="1920" height="911" fill="#020206" mask="url(#awake-mask)"/></svg>
+    <div id="kinetic" aria-hidden="true"><span></span></div>
+    <div id="intro"><p class="intro-small">桃音シルシ / INTERACTIVE POSTER</p><h2>まだ、<br>見ないで。</h2><p class="intro-sub">目を閉じても、消えない。</p><button id="begin">クリックして、目を覚ます <span>▶ SOUND ON</span></button><p id="load-status" role="status"></p></div>
+    <div id="timeline"><i></i></div><div id="step-label"></div><div id="timecode">00:00 / 00:32</div>
+    <audio id="music" src="assets/teaser.mp3" preload="auto"></audio>
+    <div id="hint"><span>CLICK</span></div>
+    <div id="flash" aria-hidden="true"></div>
+  </div>
+
+  <svg width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="redChannel">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+    </filter>
+    <filter id="cyanChannel">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+    </filter>
+    <filter id="pinkDistort">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="2" seed="2" result="n">
+        <animate attributeName="baseFrequency" dur="0.45s" values="0.012 0.04;0.05 0.12;0.01 0.03;0.012 0.04" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <script src="assets/jquery.min.js"></script>
+  <script src="script.js"></script><script src="interactive.js"></script>
+<script src="cursor.js"></script>
+<script src="ui-hide.js"></script>
+</body>
+</html>

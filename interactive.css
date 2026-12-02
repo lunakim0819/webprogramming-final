@@ -1,0 +1,24 @@
+/* Restore original stage animations. No per-frame inline transform overrides. */
+#hint{display:block!important;z-index:65;left:260px!important;right:560px!important;bottom:54px!important}#hint span{font:14px 'Noto Sans JP';letter-spacing:.12em} .waiting #hint{display:none!important}
+#step-label{position:absolute;left:32px;top:25px;z-index:65;font:13px 'Noto Sans JP';letter-spacing:.15em;color:#e7ff5e}#darkness{transition:opacity .55s}#kinetic span{font-size:180px}#art .part{transition:translate .2s ease-out}.central-eye{animation:none!important}.face-pixels{pointer-events:none}
+#final-fx{display:none!important}#burst-rays{opacity:initial!important}.stage-5 #flash{display:block!important}.stage-6 #art{animation:finalPressure 6.4s ease-in-out infinite}.stage-6 .clone-r{animation:finalRed 6.4s steps(1) infinite}.stage-6 .clone-c{animation:finalCyan 6.4s steps(1) infinite}
+.stage-6 .part[data-part="star_purple"]{animation:floatStar 3.8s ease-in-out infinite}.stage-6 .part[data-part="ribbon_yellow"]{animation:floatRibbon 4.2s ease-in-out infinite}.stage-6 .part[data-part="slash_cyan"]{animation:floatSlash 3.1s ease-in-out infinite}.stage-6 .part[data-part="shard_red"]{animation:floatShard 3.6s ease-in-out infinite}.stage-6 .part[data-part="eye_left"]{animation:floatEyeL 4.8s ease-in-out infinite}.stage-6 .part[data-part="eye_right"]{animation:floatEyeR 5.1s ease-in-out infinite}.stage-6 .part[data-part="eye_bottom"]{animation:floatEyeB 4.3s ease-in-out infinite}.stage-6 .part[data-part="hero_hair"]{animation:floatHair 6s ease-in-out infinite}.stage-6 .part[data-part="hero_face"]{animation:breatheFace 6s ease-in-out infinite}.stage-6 .part[data-part="debris_left"]{animation:floatDebrisL 5.8s ease-in-out infinite}.stage-6 .part[data-part="debris_right"]{animation:floatDebrisR 6.2s ease-in-out infinite}
+@keyframes floatStar{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(14px,-27px) rotate(13deg)}}
+@keyframes floatRibbon{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-17px,20px) rotate(-6deg)}}
+@keyframes floatShard{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(24px,16px) rotate(-9deg)}}
+@keyframes floatDebrisL{0%,100%{transform:translate(0,0)}50%{transform:translate(-25px,-15px)}}
+@keyframes floatDebrisR{0%,100%{transform:translate(0,0)}50%{transform:translate(25px,15px)}}
+.stage-6 .info-left{top:80px}.reduced-motion #art,.reduced-motion .part,.reduced-motion .clone{animation:none!important;translate:0 0!important}.motion-paused *{animation-play-state:paused!important}
+#camera{position:absolute;inset:0;transform-origin:54% 47%;will-change:transform}
+.stage-6 #art{animation:none!important;filter:none;transform:none}
+.final-settled .clone{animation:none!important;opacity:0!important}.final-settled #scanlines{opacity:.12}.final-settled #glitch-bars{display:none}
+.stage-6 .info-left h1{font-weight:900;-webkit-text-stroke:2px currentColor;text-shadow:5px 0 #ef249e,-4px 0 #08dbe7,0 4px 18px #000;letter-spacing:.015em}
+#click-effects{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}#click-effects>*{position:absolute;opacity:0}
+.orbit-burst{left:680px;top:220px;width:650px;height:650px;border:7px dashed #ff35bb;border-radius:50%;box-shadow:0 0 0 18px #1dfff44a,0 0 0 50px #ff46bf1f}
+.stage-2 .orbit-burst{animation:orbitHit 2.4s ease-out infinite}.stage-2 .slice,.stage-4 .slice{left:-40px;top:var(--y);width:2000px;height:36px;background-image:url('assets/original.webp');background-size:1920px 1080px;background-position:50% var(--y);animation:sliceHit 1.8s steps(1) infinite;animation-delay:calc(var(--i)*-.21s);filter:hue-rotate(38deg) saturate(1.8)}
+@keyframes orbitHit{0%{opacity:0;transform:scale(.6) rotate(-40deg)}25%{opacity:.75}70%,100%{opacity:0;transform:scale(1.8) rotate(80deg)}}
+@keyframes sliceHit{0%,65%,100%{opacity:0;translate:0 0}12%,22%{opacity:.8;translate:55px 0}31%{opacity:.7;translate:-45px 0}40%{opacity:0}}
+.rush{width:1100px;left:200px;top:100px}.rush.b{left:900px;top:500px;width:1050px}.stage-3 .rush.a{animation:rushAcross 3.5s ease-in-out infinite}.stage-3 .rush.b{animation:rushAcross 4.1s ease-in-out -1.3s infinite reverse}
+@keyframes rushAcross{0%,100%{opacity:0;transform:translate(-800px,350px) rotate(-25deg) scale(.8)}25%,60%{opacity:.85}80%{opacity:0;transform:translate(1100px,-500px) rotate(35deg) scale(1.5)}}
+.stage-4 #camera{filter:saturate(1.25)}.reduced-motion #click-effects{display:none}
+.eye-part>svg.generated-lid{inset:auto;position:absolute;overflow:visible;z-index:3;pointer-events:none;transition:opacity 35ms linear}

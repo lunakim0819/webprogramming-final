@@ -1,0 +1,25 @@
+/* V7: keep connected facial pieces registered; strong transitions 1–5 remain intact.
+   The underlying inpainted base has baked soft edges, so limit how far settled
+   foreground parts uncover those areas rather than adding blur or fake shadows. */
+.stage-6 #art > .part[data-part="hero_hair"],
+.stage-6 #art > .part[data-part="hero_face"] {
+  animation: connectedBreath 6s ease-in-out infinite;
+  translate: 0 0 !important;
+}
+@keyframes connectedBreath {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(1px,-3px); }
+}
+.stage-6 #art > .part[data-part="eye_left"] { animation: settledEyeLeft 4.8s ease-in-out infinite; }
+.stage-6 #art > .part[data-part="eye_right"] { animation: settledEyeRight 5.1s ease-in-out infinite; }
+.stage-6 #art > .part[data-part="eye_bottom"] { animation: settledEyeBottom 4.3s ease-in-out infinite; }
+@keyframes settledEyeLeft { 0%,100% { transform:translate(0,0); } 50% { transform:translate(-5px,4px); } }
+@keyframes settledEyeRight { 0%,100% { transform:translate(0,0); } 50% { transform:translate(5px,-4px); } }
+@keyframes settledEyeBottom { 0%,100% { transform:translate(0,0); } 50% { transform:translate(-3px,5px); } }
+.stage-6 #art > .part[data-part="debris_left"] { animation: settledDebrisLeft 5.8s ease-in-out infinite; }
+.stage-6 #art > .part[data-part="debris_right"] { animation: settledDebrisRight 6.2s ease-in-out infinite; }
+@keyframes settledDebrisLeft { 0%,100% { transform:translate(0,0); } 50% { transform:translate(-10px,-6px); } }
+@keyframes settledDebrisRight { 0%,100% { transform:translate(0,0); } 50% { transform:translate(10px,6px); } }
+/* Keep user controls authoritative after the more specific rules above. */
+.reduced-motion.stage-6 #art > .part { animation:none !important;translate:0 0 !important; }
+.motion-paused.stage-6 #art > .part { animation-play-state:paused !important; }

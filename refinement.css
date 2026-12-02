@@ -1,0 +1,22 @@
+/* V7: a click is an event, not a timer advancing the next scene. */
+#wake-signal{position:absolute;width:100px;height:30px;z-index:23;opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+#wake-signal i{position:absolute;height:2px;left:0;top:6px;width:77px;background:#fc2ca3;box-shadow:11px 2px #35f5ed}
+#wake-signal i:nth-child(2){top:15px;left:23px;width:65px;background:#f3ff47;box-shadow:-12px 2px #fc2ca3}
+#wake-signal i:nth-child(3){top:24px;left:10px;width:48px;background:#35f5ed;box-shadow:17px 1px #fc2ca3}
+.transition-hold #art,.transition-hold #art *,.transition-hold #click-effects *{animation-play-state:paused!important;transition:none!important}
+.transition-hold .clone,.transition-hold #glitch-bars,.transition-hold #click-effects,.transition-hold #pink-veil,.transition-hold #scanlines,.transition-hold #kinetic{visibility:hidden!important}
+/* Final typography lands only after the camera returns to rest. */
+.stage-6 .info-left h1{animation:none!important}
+.stage-6 .info-left h1 span,.stage-6 .info-left .kicker,.stage-6 .info-right{opacity:0;animation:none!important;pointer-events:none}
+.stage-6.final-title-one .info-left h1 span:first-child{opacity:1;animation:titleStamp .32s ease-out both!important}
+.stage-6.final-title-two .info-left h1 span:nth-child(2){opacity:1;animation:titleStamp .32s ease-out both!important}
+.stage-6.final-title-one .info-left .kicker{opacity:1}
+.stage-6.final-copy .info-right{opacity:1;pointer-events:auto;animation:copySettle .35s ease-out both!important}
+@keyframes titleStamp{0%{opacity:0;transform:translateY(14px) scale(1.035);text-shadow:10px 0 #fa299d,-8px 0 #13efeb}40%{opacity:1;transform:translateY(-3px)}100%{opacity:1;transform:none}}
+@keyframes copySettle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.reduced-motion #wake-signal{display:none}
+.reduced-motion.stage-6.final-title-one .info-left h1 span,.reduced-motion.stage-6.final-copy .info-right{animation:none!important}
+.motion-paused.stage-6 .info-left h1 span,.motion-paused.stage-6 .info-right{animation-play-state:paused!important}
+
+.stage-6:not(.final-copy) .info-right{opacity:0!important;visibility:hidden}
+.stage-6:not(.final-title-one) .info-left .kicker,.stage-6:not(.final-title-one) .info-left h1 span:first-child,.stage-6:not(.final-title-two) .info-left h1 span:nth-child(2){opacity:0!important;visibility:hidden}

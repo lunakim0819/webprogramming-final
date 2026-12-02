@@ -1,0 +1,19 @@
+@media (hover:hover) and (pointer:fine){
+#stage.cursor-active,#stage.cursor-active *{cursor:none!important}
+#poster-cursor{position:fixed;left:0;top:0;width:0;height:0;z-index:9999;pointer-events:none;opacity:0;color:#ff38ac;filter:drop-shadow(0 0 2px #050509);transition:opacity .12s}
+#poster-cursor.visible{opacity:1}
+#poster-cursor .core{position:absolute;left:-2px;top:-2px;width:4px;height:4px;background:#fff;border-radius:50%}
+#poster-cursor .reticle{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border:1px solid #25f4eb;border-radius:50%;transform:scale(.65);opacity:.6;transition:transform .16s,opacity .16s,border-color .16s}
+#poster-cursor .cross{position:absolute;inset:0}
+#poster-cursor .cross:before,#poster-cursor .cross:after{content:'';position:absolute;background:currentColor}
+#poster-cursor .cross:before{width:26px;height:2px;left:-13px;top:-1px}
+#poster-cursor .cross:after{width:2px;height:26px;left:-1px;top:-13px}
+#poster-cursor.eye .reticle{transform:scale(1.7);opacity:1;border-color:#f3ff39}
+#poster-cursor.eye .cross{transform:rotate(45deg)}
+#poster-cursor.button{color:#f3ff39}#poster-cursor.button .reticle{transform:scale(1.15);opacity:1}
+#poster-cursor.quiet .cross{transform:scale(.4)}#poster-cursor.quiet .reticle{opacity:0}
+#poster-cursor .pulse{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border:2px solid #ff38ac;border-radius:50%;animation:cursor-hit .42s ease-out forwards}
+@keyframes cursor-hit{from{transform:scale(.5);opacity:1}to{transform:scale(3);opacity:0}}
+#poster-cursor.reduced .pulse{display:none}#poster-cursor.reduced *{transition:none}
+}
+@media (hover:none),(pointer:coarse){#poster-cursor{display:none}}

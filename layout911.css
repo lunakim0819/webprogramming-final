@@ -1,0 +1,50 @@
+/* V5 — actual 1920×911 stage. Text/UI are laid out in stage pixels.
+   Only the illustration coordinate plane retains its original 1920×1080 units. */
+html,body{width:1920px;height:911px;min-height:911px;margin:0;overflow:hidden;background:#020206}
+#stage{width:1920px;height:911px;min-height:911px;transform-origin:0 0}
+#camera{width:1920px;height:911px;transform-origin:54% 47%}
+#art-plane{position:absolute;left:150.222222px;top:0;width:1920px;height:1080px;transform:scale(.8435185185);transform-origin:0 0}
+/* The title occupies the left margin rather than scaling with the picture. */
+.stage-6 .info-left{left:38px;top:68px;width:240px;height:760px}
+.stage-6 .info-left .kicker{margin:0;font-size:10px;line-height:1.5;letter-spacing:.13em}
+.stage-6 .info-left h1{width:238px;height:auto;margin:22px 0 0;font-family:'Noto Sans JP',sans-serif;font-weight:900;font-size:92px;line-height:1.2;letter-spacing:0;gap:10px;-webkit-text-stroke:2px currentColor;overflow:visible}
+.stage-6 .info-left h1 span:nth-child(2){margin-top:76px}
+.stage-6 .info-right{left:1508px;right:auto;bottom:87px;width:374px;box-sizing:border-box;padding:23px 22px 20px;background:linear-gradient(135deg,#080611ed,#080611d9)}
+.stage-6 .info-right .singer-kr{font-size:32px;line-height:1.2}
+.stage-6 .info-right .singer-en{font-size:10px;letter-spacing:.24em}
+.stage-6 .info-right .date{font-size:23px;line-height:1.4;margin-top:14px}
+.stage-6 .info-right .place{font-size:11px;line-height:1.5}
+.stage-6 .info-right .slogan{font-size:17px;line-height:1.65}
+.stage-6 .info-right .desc{font-size:13px;line-height:1.85;margin-top:13px}
+.stage-6 .info-right .how{font-size:9px;line-height:1.6;margin-top:12px}
+/* Intro typography fits the 911px viewport without browser zoom changes. */
+#intro{padding:99px 0 0 225px}
+#intro h2{font-size:124px;line-height:1.24;margin:25px 0 24px}
+.intro-small{font-size:13px;letter-spacing:.27em}
+.intro-sub{font-size:22px;letter-spacing:.16em}
+#begin{margin-top:30px;font-size:19px;padding:16px 0}
+#load-status{font-size:14px;max-width:650px}
+#kinetic span{font-size:164px}
+/* Controls sit inside 911px, independent of the illustration plane. */
+#controls{right:28px;bottom:20px;gap:7px}
+#controls button{padding:9px 12px;font-size:12px}
+#timecode{left:32px;bottom:25px;font-size:12px}
+#step-label{left:32px;top:20px;font-size:12px;letter-spacing:.13em}
+#hint,.stage-6 #hint{left:300px!important;right:535px!important;bottom:26px!important;text-align:center}
+#hint span{font-size:12px;line-height:1.5;letter-spacing:.08em}
+#timeline{bottom:0;height:4px}
+/* Effects retain full stage coverage. */
+.orbit-burst{left:690px;top:145px;width:570px;height:570px}
+.rush{top:40px}.rush.b{top:405px}
+/* Intro is a click-held reveal, with frozen original artwork under accurately mapped eye apertures. */
+.intro-active #art,.intro-active #art .part{animation:none!important;transform:none!important;translate:0 0!important;filter:none!important;opacity:1!important}
+.intro-active #camera{transform:none!important;filter:none!important}
+.intro-active .clone,.intro-active #click-effects,.intro-active #glitch-bars,.intro-active #eye-ripple{display:none!important}
+.intro-active #scanlines,.intro-active #pink-veil,.intro-active #burst-rays{opacity:0!important}
+.intro-text-only.playing #kinetic span{animation:introTextGlitch 2.8s steps(1) infinite;font-size:140px}
+@keyframes introTextGlitch{0%,100%{transform:rotate(-7deg);text-shadow:7px 0 #ff299f,-6px 0 #17e6e5}8%{transform:translate(9px,-3px) rotate(-7deg);text-shadow:-14px 0 #ff299f,12px 0 #17e6e5}10%{transform:rotate(-7deg)}41%{transform:translate(-8px,1px) skewX(-4deg) rotate(-7deg)}43%{transform:rotate(-7deg)}75%{text-shadow:13px 0 #ff299f,-14px 0 #17e6e5}77%{text-shadow:7px 0 #ff299f,-6px 0 #17e6e5}}
+.reduced-motion.intro-text-only #kinetic span{animation:none!important}
+
+/* The registered full frame replaces the open part; no double alpha edge. */
+.eye-part.is-blinking>.eye-original{visibility:hidden}
+.stage-6 #hint span{color:#d8d8df;background:#05050bbb;padding:5px 10px}

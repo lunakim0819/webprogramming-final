@@ -1,0 +1,11 @@
+/* V8: 모든 단계에서 조작 UI(SOUND 타임코드, 진행 막대, 단계 라벨, 버튼 4개)는 기본 숨김.
+   마우스 이동 시 잠시, 상단 70px / 하단 110px 영역에 있으면 유지, Tab/포커스 시 표시.
+   숨긴 동안 pointer-events:none 으로 클릭·눈 추적 입력을 가로채지 않음.
+   시작 버튼(#begin)과 인트로 안내(#intro), 진행 힌트(#hint)는 숨기지 않음. */
+#controls,#timeline,#timecode,#step-label{transition:opacity .3s ease}
+#stage:not(.ui-on) #controls,
+#stage:not(.ui-on) #timeline,
+#stage:not(.ui-on) #timecode,
+#stage:not(.ui-on) #step-label{opacity:0;pointer-events:none}
+#stage #controls:focus-within,
+#stage.ui-on #controls{opacity:1;pointer-events:auto;visibility:visible}

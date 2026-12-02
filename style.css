@@ -1,0 +1,659 @@
+@font-face {
+  font-family: "Black Han Sans";
+  src: url("assets/fonts/BlackHanSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gothic A1";
+  src: url("assets/fonts/GothicA1-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gothic A1";
+  src: url("assets/fonts/GothicA1-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gothic A1";
+  src: url("assets/fonts/GothicA1-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("assets/fonts/NotoSansJP-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("assets/fonts/NotoSansJP-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 50% 48%;
+}
+
+.layer {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  will-change: transform, filter, opacity;
+}
+
+.base {
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+.part {
+  transform-origin: 50% 50%;
+}
+
+.clone {
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 2;
+}
+
+.clone-r { filter: url(#redChannel); }
+.clone-c { filter: url(#cyanChannel); }
+
+#scanlines,
+#glitch-bars,
+#pink-veil,
+#burst-rays,
+#flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#scanlines {
+  z-index: 4;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.28) 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+#glitch-bars { z-index: 5; overflow: hidden; }
+
+.gbar {
+  position: absolute;
+  left: -80px;
+  width: 2080px;
+  height: 8px;
+  opacity: 0;
+  pointer-events: none;
+}
+.gbar.hot { background: #ff2ad6; mix-blend-mode: screen; }
+.gbar.ice { background: #2afff0; mix-blend-mode: screen; }
+.gbar.cut { background: #fff; mix-blend-mode: difference; }
+.gbar.blk { background: #050005; mix-blend-mode: normal; }
+
+#pink-veil {
+  z-index: 6;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 52% 46%, rgba(255, 70, 180, 0) 0%, rgba(255, 20, 140, 0.28) 48%, rgba(90, 0, 50, 0.55) 100%);
+  mix-blend-mode: color;
+}
+
+#burst-rays {
+  z-index: 7;
+  opacity: 0;
+  background: conic-gradient(from 0deg at 52% 46%,
+    rgba(255,255,255,0) 0deg,
+    rgba(255,255,255,0.18) 8deg,
+    rgba(255,255,255,0) 16deg,
+    rgba(255,80,200,0.16) 24deg,
+    rgba(255,255,255,0) 32deg);
+  mix-blend-mode: screen;
+}
+
+#flash {
+  z-index: 30;
+  background: #fff;
+  opacity: 0;
+}
+
+#info {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+}
+#info::before,
+#info::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+#info::before {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 240px;
+  background: linear-gradient(to right, rgba(0,0,0,0.76) 0%, rgba(0,0,0,0.32) 58%, rgba(0,0,0,0) 100%);
+}
+#info::after {
+  right: 0;
+  top: 38%;
+  bottom: 0;
+  width: 540px;
+  background: linear-gradient(to left, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 52%, rgba(0,0,0,0) 100%);
+}
+
+.info-left {
+  position: absolute;
+  left: 22px;
+  top: 28px;
+  height: 640px;
+  width: 140px;
+  z-index: 1;
+}
+
+.info-left .kicker {
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: #ffe44d;
+  writing-mode: vertical-rl;
+  margin: 0 0 14px 88px;
+  text-shadow: 0 1px 8px #000;
+}
+
+.info-left h1 {
+  font-family: "Black Han Sans", sans-serif;
+  font-weight: 400;
+  font-size: 92px;
+  line-height: 0.92;
+  letter-spacing: 0.08em;
+  writing-mode: vertical-rl;
+  margin: 12px 4px 0 0;
+  color: #fff;
+  -webkit-text-stroke: 1px #000;
+  text-shadow:
+    0 0 18px #000,
+    0 0 8px #000,
+    3px 0 0 #000,
+    -3px 0 0 #000,
+    0 3px 0 #000,
+    0 -3px 0 #000,
+    2px 0 0 rgba(255, 45, 170, 0.7),
+    -2px 0 0 rgba(40, 255, 230, 0.5);
+}
+
+.info-left .jp-title {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+  margin: 0 0 0 90px;
+  color: #ff8ad4;
+  text-shadow: 0 1px 8px #000, 0 0 8px #000;
+}
+
+.info-right {
+  position: absolute;
+  right: 32px;
+  bottom: 28px;
+  width: 430px;
+  z-index: 1;
+  color: #fff;
+  text-shadow: 0 1px 12px #000, 0 0 16px #000, 0 0 4px #000;
+}
+
+.info-right p, .info-right li {
+  margin: 0;
+}
+
+.singer-kr {
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 900;
+  font-size: 42px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.singer-jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: #ff8ad4;
+  margin-top: 4px;
+}
+
+.singer-en {
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  color: #c8c8c8;
+  margin: 4px 0 14px;
+}
+
+.date {
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.date span { color: #ffe44d; }
+
+.place, .place2 {
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #ececec;
+}
+.booth {
+  font-weight: 700;
+  color: #7ef7ff;
+}
+
+.credits {
+  list-style: none;
+  padding: 12px 0 0;
+  margin: 10px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+.credits li {
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+.credits span {
+  display: inline-block;
+  width: 36px;
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #ffe44d;
+}
+
+.desc {
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 12px;
+  color: #f0f0f0;
+}
+
+.slogan {
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  margin-top: 10px;
+  color: #ffe44d;
+}
+
+.how-label {
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #7ef7ff;
+  margin-top: 12px;
+}
+
+.how {
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #d0d0d0;
+  margin-top: 3px;
+}
+
+.mail {
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #9a9a9a;
+  margin-top: 8px;
+}
+
+#hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  z-index: 14;
+  text-align: center;
+  pointer-events: none;
+  opacity: 1;
+}
+#hint span {
+  font-family: "Black Han Sans", sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.42em;
+  color: #fff;
+  text-shadow: 0 0 16px rgba(255, 45, 170, 0.8), 0 1px 8px #000;
+  animation: hintPulse 1.6s ease-in-out infinite;
+}
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 1; }
+}
+
+/* ---------- stage 0: still ---------- */
+.stage-0 #info { opacity: 0; }
+.stage-0 #hint { opacity: 1; }
+
+/* ---------- stage 1: subtle float ---------- */
+.stage-1 #info { opacity: 0; }
+.stage-1 .part[data-part="star_purple"] { animation: floatStar 4.8s ease-in-out infinite; }
+.stage-1 .part[data-part="ribbon_yellow"] { animation: floatRibbon 5.2s ease-in-out infinite; }
+.stage-1 .part[data-part="slash_cyan"] { animation: floatSlash 3.6s ease-in-out infinite; }
+.stage-1 .part[data-part="shard_red"] { animation: floatShard 4.4s ease-in-out infinite; }
+.stage-1 .part[data-part="eye_left"] { animation: floatEyeL 5.6s ease-in-out infinite; }
+.stage-1 .part[data-part="eye_right"] { animation: floatEyeR 6s ease-in-out infinite; }
+.stage-1 .part[data-part="eye_bottom"] { animation: floatEyeB 5.2s ease-in-out infinite; }
+.stage-1 .part[data-part="hero_hair"] { animation: floatHair 6.4s ease-in-out infinite; }
+.stage-1 .part[data-part="hero_face"] { animation: breatheFace 7s ease-in-out infinite; }
+.stage-1 .part[data-part="debris_left"] { animation: floatDebrisL 7.2s ease-in-out infinite; }
+.stage-1 .part[data-part="debris_right"] { animation: floatDebrisR 6.8s ease-in-out infinite; }
+
+@keyframes floatStar {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(6px, -14px) rotate(8deg); }
+}
+@keyframes floatRibbon {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-8px, 10px) rotate(-4deg); }
+}
+@keyframes floatSlash {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(10px, -6px); }
+}
+@keyframes floatShard {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(12px, 8px) rotate(-6deg); }
+}
+@keyframes floatEyeL {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-10px, 8px) scale(1.03); }
+}
+@keyframes floatEyeR {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(10px, -8px) scale(1.03); }
+}
+@keyframes floatEyeB {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-4px, 10px) scale(1.02); }
+}
+@keyframes floatHair {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(3px, -6px) rotate(-1.2deg); }
+}
+@keyframes breatheFace {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(0, -3px) scale(1.012); }
+}
+@keyframes floatDebrisL {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-14px, -8px); }
+}
+@keyframes floatDebrisR {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(14px, 8px); }
+}
+
+/* ---------- stage 2: glitch bars + RGB split ---------- */
+.stage-2 #info { opacity: 0; }
+.stage-2 .clone-r,
+.stage-2 .clone-c { opacity: 0.9; }
+.stage-2 .clone-r { animation: rgbR 0.16s steps(2) infinite; }
+.stage-2 .clone-c { animation: rgbC 0.14s steps(2) infinite; }
+.stage-2 #scanlines { opacity: 0.85; }
+.stage-2 .gbar { opacity: 0.85; animation: barJitter 0.12s steps(2) infinite; }
+.stage-2 #art { animation: glitchNudge 0.2s steps(2) infinite; }
+.stage-2 .part[data-part="star_purple"] { animation: floatStar 4.8s ease-in-out infinite; }
+.stage-2 .part[data-part="ribbon_yellow"] { animation: floatRibbon 5.2s ease-in-out infinite; }
+.stage-2 .part[data-part="slash_cyan"] { animation: floatSlash 3.6s ease-in-out infinite; }
+.stage-2 .part[data-part="shard_red"] { animation: floatShard 4.4s ease-in-out infinite; }
+.stage-2 .part[data-part="eye_left"] { animation: floatEyeL 5.6s ease-in-out infinite; }
+.stage-2 .part[data-part="eye_right"] { animation: floatEyeR 6s ease-in-out infinite; }
+.stage-2 .part[data-part="eye_bottom"] { animation: floatEyeB 5.2s ease-in-out infinite; }
+.stage-2 .part[data-part="debris_left"] { animation: floatDebrisL 7.2s ease-in-out infinite; }
+.stage-2 .part[data-part="debris_right"] { animation: floatDebrisR 6.8s ease-in-out infinite; }
+
+@keyframes rgbR {
+  0% { transform: translate(10px, -3px); }
+  50% { transform: translate(-16px, 4px); }
+  100% { transform: translate(14px, 2px); }
+}
+@keyframes rgbC {
+  0% { transform: translate(-12px, 2px); }
+  50% { transform: translate(18px, -5px); }
+  100% { transform: translate(-8px, 3px); }
+}
+@keyframes barJitter {
+  0% { transform: translateX(-24px); }
+  50% { transform: translateX(36px); }
+  100% { transform: translateX(-16px); }
+}
+@keyframes glitchNudge {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-6px, 0); }
+  50% { transform: translate(7px, 1px); }
+  75% { transform: translate(-3px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- stage 3: pink distortion / hue ---------- */
+.stage-3 #info { opacity: 0; }
+.stage-3 #art {
+  filter: url(#pinkDistort) hue-rotate(-18deg) saturate(1.7) contrast(1.08);
+  animation: pinkPulse 0.7s ease-in-out infinite;
+}
+.stage-3 #pink-veil {
+  opacity: 0.7;
+  animation: veilPulse 0.8s ease-in-out infinite;
+  mix-blend-mode: soft-light;
+}
+.stage-3 .clone-r,
+.stage-3 .clone-c { opacity: 0.35; }
+.stage-3 .clone-r { animation: rgbR 0.28s steps(2) infinite; }
+.stage-3 .clone-c { animation: rgbC 0.26s steps(2) infinite; }
+.stage-3 .part[data-part="star_purple"] { animation: floatStar 2.4s ease-in-out infinite; }
+.stage-3 .part[data-part="ribbon_yellow"] { animation: floatRibbon 2.6s ease-in-out infinite; }
+.stage-3 .part[data-part="slash_cyan"] { animation: floatSlash 1.8s ease-in-out infinite; }
+.stage-3 .part[data-part="shard_red"] { animation: floatShard 2.2s ease-in-out infinite; }
+.stage-3 .part[data-part="eye_left"] { animation: floatEyeL 2.8s ease-in-out infinite; }
+.stage-3 .part[data-part="eye_right"] { animation: floatEyeR 3s ease-in-out infinite; }
+.stage-3 .part[data-part="eye_bottom"] { animation: floatEyeB 2.6s ease-in-out infinite; }
+.stage-3 .part[data-part="hero_hair"] { animation: floatHair 3.2s ease-in-out infinite; }
+.stage-3 .part[data-part="hero_face"] { animation: breatheFace 3.4s ease-in-out infinite; }
+.stage-3 .part[data-part="debris_left"] { animation: floatDebrisL 3.6s ease-in-out infinite; }
+.stage-3 .part[data-part="debris_right"] { animation: floatDebrisR 3.4s ease-in-out infinite; }
+
+@keyframes pinkPulse {
+  0%, 100% { filter: url(#pinkDistort) hue-rotate(-12deg) saturate(1.5) contrast(1.05); }
+  50% { filter: url(#pinkDistort) hue-rotate(-38deg) saturate(2.1) contrast(1.15); }
+}
+@keyframes veilPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+/* ---------- stage 4: shake + parts fly out ---------- */
+.stage-4 #info { opacity: 0; }
+.stage-4 #art { animation: hardShake 0.08s linear infinite; }
+.stage-4 .clone-r,
+.stage-4 .clone-c { opacity: 0.8; }
+.stage-4 .clone-r { animation: rgbR 0.1s steps(2) infinite; }
+.stage-4 .clone-c { animation: rgbC 0.09s steps(2) infinite; }
+.stage-4 #scanlines { opacity: 1; }
+.stage-4 .gbar { opacity: 0.95; animation: barJitter 0.08s steps(2) infinite; }
+.stage-4 #pink-veil { opacity: 0.35; mix-blend-mode: overlay; }
+
+.stage-4 #art > .part[data-part="debris_left"] { animation: flyDL 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 #art > .part[data-part="debris_right"] { animation: flyDR 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 #art > .part[data-part="hero_hair"] { animation: flyHair 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 #art > .part[data-part="hero_face"] { animation: flyFace 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 #art > .part[data-part="eye_left"] { animation: flyEL 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 #art > .part[data-part="eye_right"] { animation: flyER 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 #art > .part[data-part="eye_bottom"] { animation: flyEB 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 #art > .part[data-part="slash_cyan"] { animation: flySlash 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 #art > .part[data-part="ribbon_yellow"] { animation: flyRibbon 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 #art > .part[data-part="star_purple"] { animation: flyStar 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 #art > .part[data-part="shard_red"] { animation: flyShard 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+
+/* clones fly too, slightly offset */
+.stage-4 .clone .part[data-part="debris_left"] { animation: flyDL 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 .clone .part[data-part="debris_right"] { animation: flyDR 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 .clone .part[data-part="hero_hair"] { animation: flyHair 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 .clone .part[data-part="hero_face"] { animation: flyFace 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 .clone .part[data-part="eye_left"] { animation: flyEL 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 .clone .part[data-part="eye_right"] { animation: flyER 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 .clone .part[data-part="eye_bottom"] { animation: flyEB 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 .clone .part[data-part="slash_cyan"] { animation: flySlash 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 .clone .part[data-part="ribbon_yellow"] { animation: flyRibbon 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 .clone .part[data-part="star_purple"] { animation: flyStar 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.stage-4 .clone .part[data-part="shard_red"] { animation: flyShard 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+
+@keyframes hardShake {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-16px, 8px); }
+  40% { transform: translate(18px, -10px); }
+  60% { transform: translate(-10px, -8px); }
+  80% { transform: translate(14px, 6px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes flyDL { to { transform: translate(-340px, -80px) rotate(-8deg); } }
+@keyframes flyDR { to { transform: translate(360px, 60px) rotate(7deg); } }
+@keyframes flyHair { to { transform: translate(20px, -220px) rotate(-6deg); } }
+@keyframes flyFace { to { transform: translate(0, -70px) scale(1.06); } }
+@keyframes flyEL { to { transform: translate(-280px, 200px) rotate(-14deg) scale(1.08); } }
+@keyframes flyER { to { transform: translate(260px, -180px) rotate(12deg) scale(1.08); } }
+@keyframes flyEB { to { transform: translate(-40px, 240px) rotate(8deg); } }
+@keyframes flySlash { to { transform: translate(200px, -40px) rotate(18deg); } }
+@keyframes flyRibbon { to { transform: translate(80px, 160px) rotate(-22deg); } }
+@keyframes flyStar { to { transform: translate(-40px, -260px) rotate(28deg) scale(1.15); } }
+@keyframes flyShard { to { transform: translate(280px, 40px) rotate(16deg); } }
+
+/* ---------- stage 5: radial zoom burst + flash ---------- */
+.stage-5 #info { opacity: 0; }
+.stage-5 #hint { opacity: 0; }
+.stage-5 #art {
+  animation: burstZoom 1.15s cubic-bezier(0.15, 0.85, 0.2, 1) forwards;
+}
+.stage-5 .clone-r,
+.stage-5 .clone-c { opacity: 0.7; }
+.stage-5 .clone-r { animation: burstZoom 1.15s cubic-bezier(0.15, 0.85, 0.2, 1) forwards, rgbR 0.1s steps(2) infinite; }
+.stage-5 .clone-c { animation: burstZoom 1.15s cubic-bezier(0.15, 0.85, 0.2, 1) forwards, rgbC 0.1s steps(2) infinite; }
+.stage-5 #burst-rays { animation: raysOut 1.15s ease-out forwards; }
+.stage-5 #flash { animation: whiteFlash 1.15s ease-out forwards; }
+.stage-5 #art > .part[data-part="debris_left"] { animation: flyDL 0.4s ease-out forwards; }
+.stage-5 #art > .part[data-part="debris_right"] { animation: flyDR 0.4s ease-out forwards; }
+.stage-5 #art > .part[data-part="hero_hair"] { animation: flyHair 0.4s ease-out forwards; }
+.stage-5 #art > .part[data-part="hero_face"] { animation: flyFace 0.4s ease-out forwards; }
+.stage-5 #art > .part[data-part="eye_left"] { animation: flyEL 0.4s ease-out forwards; }
+.stage-5 #art > .part[data-part="eye_right"] { animation: flyER 0.4s ease-out forwards; }
+.stage-5 #art > .part[data-part="eye_bottom"] { animation: flyEB 0.4s ease-out forwards; }
+.stage-5 #art > .part[data-part="slash_cyan"] { animation: flySlash 0.4s ease-out forwards; }
+.stage-5 #art > .part[data-part="ribbon_yellow"] { animation: flyRibbon 0.4s ease-out forwards; }
+.stage-5 #art > .part[data-part="star_purple"] { animation: flyStar 0.4s ease-out forwards; }
+.stage-5 #art > .part[data-part="shard_red"] { animation: flyShard 0.4s ease-out forwards; }
+
+@keyframes burstZoom {
+  0% { transform: scale(1); filter: brightness(1) contrast(1); }
+  35% { transform: scale(1.55); filter: brightness(1.6) contrast(1.2); }
+  62% { transform: scale(2.35); filter: brightness(2.8) contrast(1.3); }
+  80% { transform: scale(2.6); filter: brightness(4.2) contrast(1.1); }
+  100% { transform: scale(1); filter: brightness(1) contrast(1); }
+}
+@keyframes raysOut {
+  0% { opacity: 0; transform: scale(0.6) rotate(0deg); }
+  40% { opacity: 0.85; transform: scale(1.4) rotate(18deg); }
+  100% { opacity: 0; transform: scale(2.4) rotate(40deg); }
+}
+@keyframes whiteFlash {
+  0% { opacity: 0; }
+  55% { opacity: 0; }
+  72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- stage 6: main poster, info readable ---------- */
+.stage-6 #info {
+  opacity: 1;
+  animation: infoIn 0.7s ease-out both;
+}
+.stage-6 #hint span { letter-spacing: 0.22em; font-size: 13px; color: #bbb; }
+.stage-6 #hint { opacity: 0.7; bottom: 16px; }
+.stage-6 .part[data-part="star_purple"] { animation: floatStar 7s ease-in-out infinite; }
+.stage-6 .part[data-part="ribbon_yellow"] { animation: floatRibbon 7.5s ease-in-out infinite; }
+.stage-6 .part[data-part="slash_cyan"] { animation: floatSlash 6.5s ease-in-out infinite; }
+.stage-6 .part[data-part="shard_red"] { animation: floatShard 7.2s ease-in-out infinite; }
+.stage-6 .part[data-part="eye_left"] { animation: floatEyeL 8s ease-in-out infinite; }
+.stage-6 .part[data-part="eye_right"] { animation: floatEyeR 8.4s ease-in-out infinite; }
+.stage-6 .part[data-part="eye_bottom"] { animation: floatEyeB 7.6s ease-in-out infinite; }
+.stage-6 .part[data-part="hero_hair"] { animation: floatHair 9s ease-in-out infinite; }
+.stage-6 .part[data-part="hero_face"] { animation: breatheFace 9s ease-in-out infinite; }
+.stage-6 .part[data-part="debris_left"] { animation: floatDebrisL 10s ease-in-out infinite; }
+.stage-6 .part[data-part="debris_right"] { animation: floatDebrisR 9.6s ease-in-out infinite; }
+
+@keyframes infoIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

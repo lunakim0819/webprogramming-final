@@ -1,0 +1,8 @@
+(()=>{
+ const stage=document.querySelector('#stage'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+ const cursor=document.createElement('div');cursor.id='poster-cursor';cursor.setAttribute('aria-hidden','true');cursor.innerHTML='<i class="cross"></i><i class="reticle"></i><i class="core"></i>';document.body.append(cursor);
+ function hide(){cursor.classList.remove('visible');stage.classList.remove('cursor-active');}
+ function move(e){if(!fine.matches||e.pointerType==='touch'){hide();return;}cursor.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0)`;cursor.classList.add('visible');stage.classList.add('cursor-active');cursor.classList.toggle('eye',!!e.target.closest('.eye-trigger'));cursor.classList.toggle('button',!!e.target.closest('button'));cursor.classList.toggle('quiet',!!e.target.closest('#info'));cursor.classList.toggle('reduced',stage.classList.contains('reduced-motion'));}
+ stage.addEventListener('pointermove',move);stage.addEventListener('pointerenter',move);stage.addEventListener('pointerleave',hide);window.addEventListener('blur',hide);document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();});document.addEventListener('keydown',e=>{if(e.key==='Tab')hide();});fine.addEventListener('change',hide);
+ stage.addEventListener('pointerdown',e=>{move(e);if(!fine.matches||e.pointerType==='touch'||stage.classList.contains('reduced-motion')||stage.classList.contains('motion-paused'))return;const p=document.createElement('i');p.className='pulse';cursor.append(p);p.addEventListener('animationend',()=>p.remove(),{once:true});setTimeout(()=>p.remove(),550);});
+})();

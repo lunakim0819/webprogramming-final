@@ -1,0 +1,48 @@
+/* V2: 원본 파츠는 그대로, 눈 내부만 SVG 마스크로 움직입니다. */
+#stage{--energy:1;--mx:0px;--my:0px}
+.eye-part{padding:0;border:0;background:none;pointer-events:none}
+.eye-part>.eye-original,.eye-part>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.eye-part>svg{overflow:visible;pointer-events:none}.eye-trigger{pointer-events:fill;cursor:crosshair}
+.eye-part:focus-visible{outline:3px solid #fbf247;outline-offset:5px}
+.eye-part svg .eye-opening{transition:none}
+#final-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:8;opacity:0}
+.final-orbit{position:absolute;width:1060px;height:680px;left:440px;top:105px;border:3px solid #f728a2;border-radius:50%;box-shadow:0 0 0 22px #ff24a00c,0 0 0 75px #ff24a008;transform:rotate(-24deg)}
+.final-orbit.two{width:1290px;height:380px;left:265px;top:335px;border-color:#21e9e8;transform:rotate(28deg)}
+.final-orbit.three{width:760px;height:760px;left:630px;top:70px;border:1px dashed #f7ea3c;transform:rotate(12deg)}
+.fx-shard{position:absolute;background:var(--c);width:var(--w);height:var(--h);left:var(--x);top:var(--y);clip-path:polygon(0 0,100% 30%,30% 100%);opacity:0}
+#final-fx::after{content:'I EXIST';position:absolute;left:230px;top:735px;font:900 170px/1 'Gothic A1',sans-serif;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px #e2faff60;transform:rotate(-8deg)}
+.stage-6 #final-fx{opacity:1}.stage-6 .final-orbit{animation:orbitDrift 9s ease-in-out infinite alternate}.stage-6 .final-orbit.two{animation-direction:alternate-reverse;animation-duration:12s}.stage-6 .final-orbit.three{animation:orbitSpin 28s linear infinite}
+.stage-6 .fx-shard{animation:shardDrift var(--dur) ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes orbitDrift{from{translate:-12px 8px;scale:.97;opacity:.3}to{translate:18px -15px;scale:1.04;opacity:.85}}
+@keyframes orbitSpin{to{transform:rotate(372deg)}}
+@keyframes shardDrift{from{opacity:.2;transform:translate(-8px,18px) rotate(0)}to{opacity:.8;transform:translate(15px,-25px) rotate(100deg)}}
+.stage-6 #art{animation:finalPressure 6.4s ease-in-out infinite;transform-origin:52% 46%}
+@keyframes finalPressure{0%,74%,100%{filter:saturate(1.12) contrast(1.04);transform:translate(0,0) scale(1)}78%{filter:saturate(1.8) contrast(1.18);transform:translate(-7px,2px) scale(1.025)}82%{transform:translate(5px,-2px) scale(1.015)}87%{transform:translate(0,0) scale(1)}}
+.stage-6 .clone-r{animation:finalRed 6.4s steps(1) infinite}.stage-6 .clone-c{animation:finalCyan 6.4s steps(1) infinite}
+@keyframes finalRed{0%,72%,88%,100%{opacity:0;transform:translate(0)}76%{opacity:.45;transform:translate(-17px,2px)}81%{opacity:.28;transform:translate(11px,-3px)}}
+@keyframes finalCyan{0%,72%,88%,100%{opacity:0;transform:translate(0)}76%{opacity:.45;transform:translate(15px,-2px)}81%{opacity:.28;transform:translate(-10px,3px)}}
+.stage-6 #scanlines{opacity:.22}
+.stage-6 #info{animation:none;opacity:1}
+.stage-6 .info-left{left:34px;top:36px;width:175px}
+.stage-6 .info-left h1{font-size:124px;line-height:1.02;text-shadow:5px 0 #ef249e,-4px 0 #08dbe7,0 3px 16px #000;animation:titleArrive .85s steps(1) both}
+.stage-6 .info-left .kicker,.stage-6 .info-left .jp-title{margin-left:135px}
+@keyframes titleArrive{0%{opacity:0;transform:translateX(-30px);filter:blur(7px)}18%{opacity:1;transform:translateX(12px);color:#ff22ac}35%{transform:translateX(-7px);color:#2cf9e1}55%{transform:translateX(3px);color:#fff}100%{transform:none;filter:none}}
+.stage-6 .info-right{right:30px;bottom:77px;width:414px;padding:24px 24px 20px;background:linear-gradient(135deg,#140a22ed,#080912f5);border-left:3px solid #eaff34;box-shadow:10px 10px 0 #ff22851c;text-shadow:none;animation:copyArrive .7s .2s both}
+@keyframes copyArrive{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.stage-6 .singer-kr{font-size:38px}.stage-6 .slogan{color:#efff46;font-size:16px;line-height:1.5;padding:10px 0;border-top:1px solid #ffffff26}
+.stage-6 .info-right .date{margin:14px 0 9px;font-size:24px}.stage-6 .info-right .singer-en{margin:7px 0 12px}.stage-6 .info-right .desc{margin-top:14px}.stage-6 .info-right .slogan{margin-top:13px}.stage-6 .info-right .how-label{margin-top:10px}.stage-6 .info-right .mail{margin-top:9px}
+#controls{position:absolute;z-index:35;right:28px;bottom:18px;display:flex;gap:8px;align-items:center;font:700 12px 'Gothic A1',sans-serif}
+#controls button{border:1px solid #ffffff59;background:#080b14df;color:#fff;padding:9px 13px;cursor:pointer;font:inherit;letter-spacing:.04em}#controls button:hover,#controls button:focus-visible{border-color:#f4ff43;color:#f4ff43}#replay{display:none}.stage-6 #replay{display:block}#controls button[aria-pressed=true]{border-color:#fc32a5;color:#ff89ca}
+.stage-6 #hint{left:220px;right:520px;bottom:26px}.stage-6 #hint span{color:#f8ffb0;font-size:12px;letter-spacing:.12em}
+#eye-ripple{position:absolute;pointer-events:none;inset:0;z-index:9}.eye-ring{position:absolute;border:2px solid #f1ff37;border-radius:50%;width:70px;height:70px;transform:translate(-50%,-50%);animation:eyeRipple .7s ease-out forwards}
+@keyframes eyeRipple{to{width:250px;height:250px;opacity:0}}
+.motion-paused *, .motion-paused *::before,.motion-paused *::after{animation-play-state:paused!important}
+.reduced-motion #art,.reduced-motion .part,.reduced-motion .clone,.reduced-motion .final-orbit,.reduced-motion .fx-shard,.reduced-motion #hint span{animation:none!important;filter:none!important}.reduced-motion .clone,.reduced-motion #flash,.reduced-motion #glitch-bars{display:none!important}.reduced-motion.stage-6 #final-fx{opacity:.35}
+@media(prefers-reduced-motion:reduce){#flash,.clone{display:none!important}}
+.motion-paused.stage-6 .info-left h1,.motion-paused.stage-6 .info-right{animation:none!important;opacity:1;transform:none}
+.stage-5 .clone-r,.stage-5 .clone-c{animation:burstZoom 1.15s cubic-bezier(.15,.85,.2,1) forwards}
+/* 고정 작품은 원래 1920×1080. 911px 높이 표시용은 ?view=911로 선택합니다. */
+html.view-911,html.view-911 body{height:911px}html.view-911 #stage{transform:scale(.8435185185);transform-origin:0 0;left:150.222222px}
+
+.stage-6 .info-left{height:1000px}.stage-6 .info-left h1{white-space:nowrap;height:700px}
+#info{pointer-events:none!important}.stage-6 .info-right,.stage-6 .info-left{pointer-events:auto}
