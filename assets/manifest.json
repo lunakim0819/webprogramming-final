@@ -1,0 +1,120 @@
+{
+  "source": "image-1 (2).png",
+  "source_size": [
+    2048,
+    1152
+  ],
+  "equivalent": "imageNode 47.png (identical file)",
+  "parts": [
+    {
+      "id": "debris_left",
+      "file": "debris_left.png",
+      "x": 0,
+      "y": 0,
+      "w": 734,
+      "h": 1152,
+      "note": "왼쪽 파편과 리본 묶음. 여러 요소를 한 덩어리로 모아 가장자리가 거침.",
+      "coverage": 303036
+    },
+    {
+      "id": "debris_right",
+      "file": "debris_right.png",
+      "x": 1386,
+      "y": 0,
+      "w": 662,
+      "h": 1152,
+      "note": "오른쪽 파편과 물감 덩어리. 여러 요소를 묶어 가장자리가 거침.",
+      "coverage": 273842
+    },
+    {
+      "id": "hero_hair",
+      "file": "hero_hair.png",
+      "x": 596,
+      "y": 50,
+      "w": 869,
+      "h": 765,
+      "note": "회녹색 머리와 흰 프릴. 배경 파편과 섞인 끝부분은 거칠 수 있음.",
+      "coverage": 99639
+    },
+    {
+      "id": "hero_face",
+      "file": "hero_face.png",
+      "x": 736,
+      "y": 204,
+      "w": 689,
+      "h": 800,
+      "note": "중앙 소녀 얼굴. 리본과 슬래시를 따로 빼서 볼과 입 주변 경계가 조금 비거나 거칠 수 있음.",
+      "coverage": 237832
+    },
+    {
+      "id": "eye_left",
+      "file": "eye_left.png",
+      "x": 203,
+      "y": 686,
+      "w": 456,
+      "h": 367,
+      "note": "왼쪽 아래 큰 눈. 속눈썹과 주변 리본이 조금 붙을 수 있음.",
+      "coverage": 101760
+    },
+    {
+      "id": "eye_right",
+      "file": "eye_right.png",
+      "x": 1323,
+      "y": 94,
+      "w": 470,
+      "h": 391,
+      "note": "오른쪽 위 무지개 눈. 주변 파편과 맞닿아 경계가 약간 거칠 수 있음.",
+      "coverage": 97147
+    },
+    {
+      "id": "eye_bottom",
+      "file": "eye_bottom.png",
+      "x": 656,
+      "y": 851,
+      "w": 390,
+      "h": 277,
+      "note": "턱 아래 눈. 리본과 겹쳐 일부를 잘랐음.",
+      "coverage": 55815
+    },
+    {
+      "id": "slash_cyan",
+      "file": "slash_cyan.png",
+      "x": 873,
+      "y": 291,
+      "w": 532,
+      "h": 359,
+      "note": "얼굴을 가로지르는 시안 슬래시. 글리치 획이라 가장자리가 날카로움.",
+      "coverage": 25681
+    },
+    {
+      "id": "ribbon_yellow",
+      "file": "ribbon_yellow.png",
+      "x": 631,
+      "y": 676,
+      "w": 674,
+      "h": 299,
+      "note": "얼굴 앞 노란 무한대 리본. 가늘고 휘어 끝이 조금 거칠 수 있음.",
+      "coverage": 31879
+    },
+    {
+      "id": "star_purple",
+      "file": "star_purple.png",
+      "x": 816,
+      "y": 24,
+      "w": 339,
+      "h": 350,
+      "note": "정수리 위 보라 별. 잔광이 조금 남을 수 있음.",
+      "coverage": 30124
+    },
+    {
+      "id": "shard_red",
+      "file": "shard_red.png",
+      "x": 1240,
+      "y": 350,
+      "w": 375,
+      "h": 485,
+      "note": "얼굴 오른쪽 빨간 결정. 겹치는 선 때문에 경계가 약간 거칠 수 있음.",
+      "coverage": 56226
+    }
+  ]
+}
